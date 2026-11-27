@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip
         run: unzip -q '*.zip'
+      - name: Fix import
+        run: sed -i 's/entity\.boss\.EnderDragon/entity.boss.enderdragon.EnderDragon/' deathnote/src/main/java/com/tst/deathnote/DeathManager.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
